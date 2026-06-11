@@ -1,0 +1,6 @@
+{
+  "pf2e-sustain-reminder.effectPrefix": "지속 중: ",
+  "pf2e-sustain-reminder.SETTINGS.useChat.name": "채팅 사용",
+  "pf2e-sustain-reminder.SETTINGS.useChat.hint": "지속 주문을 채팅으로 알려줍니다.",
+  "pf2e-sustain-reminder.reminder.heading": "{name}이(가) 지속 중인 주문:"
+}

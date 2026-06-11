@@ -1,5 +1,8 @@
 const moduleId = 'pf2e-sustain-reminder';
-const susainedEffectPrefix = 'Sustaining: ';
+
+function getSustainedEffectPrefix() {
+	return game.i18n.localize('pf2e-sustain-reminder.effectPrefix');
+}
 
 const useChatSetting = 'useChat';
 const usePopupSetting = 'usePopup';
@@ -8,7 +11,7 @@ let systemId = undefined;
 
 Hooks.on('init', () => {
 	systemId = game.system.id;
-	
+
 	/*
 	game.settings.register(moduleId, usePopupSetting, {
 		name: 'Use popup',
@@ -20,8 +23,8 @@ Hooks.on('init', () => {
 	});
 	*/
 	game.settings.register(moduleId, useChatSetting, {
-		name: 'Use chat',
-		hint: 'Reminds about sustained spells via chat.',
+		name: game.i18n.localize('pf2e-sustain-reminder.SETTINGS.useChat.name'),
+		hint: game.i18n.localize('pf2e-sustain-reminder.SETTINGS.useChat.hint'),
 		scope: 'world',
 		config: true,
 		type: Boolean,
@@ -63,6 +66,7 @@ Hooks.on(`pf2e.startTurn`, async (combatant, encounter, userId) => {
 		let templateData = {};
 		templateData.actor = actor;
 		templateData.effects = sustainedEffects;
+		templateData.heading = game.i18n.format('pf2e-sustain-reminder.reminder.heading', { name: actor.name });
 		// Owners include players with specific setting and game masters
 		const owners = Object.keys(actor.ownership).filter((key) => actor.ownership[key] == CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER);
 		
@@ -132,7 +136,7 @@ function createReminderEffect(spell) {
 	const duration = spell.system.duration ? spell.system.duration.value : '';
 	const {durationValue, durationUnit} = getDurationForSustained(duration);
 	
-	const effectName = `${susainedEffectPrefix}${spell.name}`;
+	const effectName = `${getSustainedEffectPrefix()}${spell.name}`;
 	const description = spell.system.description.value;
 	
 	const effectLevel = spell.system.level ? spell.system.level.value : 
@@ -170,5 +174,6 @@ function doesTokenContainEffectOfTheSameName(token, effect) {
 }
 
 function getTokenSustainEffects(token) {
-	return token.actor.items.filter((item) => item.type === 'effect' && item.name.startsWith(susainedEffectPrefix));
+	const prefix = getSustainedEffectPrefix();
+	return token.actor.items.filter((item) => item.type === 'effect' && item.name.startsWith(prefix));
 }

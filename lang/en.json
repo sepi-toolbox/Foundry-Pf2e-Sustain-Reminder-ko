@@ -1,0 +1,6 @@
+{
+  "pf2e-sustain-reminder.effectPrefix": "Sustaining: ",
+  "pf2e-sustain-reminder.SETTINGS.useChat.name": "Use chat",
+  "pf2e-sustain-reminder.SETTINGS.useChat.hint": "Reminds about sustained spells via chat.",
+  "pf2e-sustain-reminder.reminder.heading": "Active sustained spell(s) for {name}:"
+}

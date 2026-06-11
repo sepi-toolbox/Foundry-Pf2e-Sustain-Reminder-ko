@@ -1,9 +1,9 @@
 {
   "id": "pf2e-sustain-reminder",
-  "title": "Pf2e Sustain Reminder",
-  "description": "A reminder about sustained spells that were cast.",
-  "license": "https://github.com/Lank891/Foundry-Pf2e-Sustain-Reminder/blob/main/LICENSE",
-  "readme": "https://github.com/Lank891/Foundry-Pf2e-Sustain-Reminder/blob/main/README.md",
+  "title": "Pf2e Sustain Reminder (한국어)",
+  "description": "Foundry VTT의 PF2e 시스템용 지속 주문(Sustain) 리마인더 — 한국어 번역본. 시전된 지속 주문을 알려줍니다.",
+  "license": "https://github.com/sepi-toolbox/Foundry-Pf2e-Sustain-Reminder-ko/blob/main/LICENSE",
+  "readme": "https://github.com/sepi-toolbox/Foundry-Pf2e-Sustain-Reminder-ko/blob/main/README.md",
   "bugs": "https://github.com/Lank891/Foundry-Pf2e-Sustain-Reminder/issues",
   "authors": [
 	{
@@ -43,8 +43,18 @@
   "styles": [
   ],
   "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "ko",
+      "name": "한국어",
+      "path": "lang/ko.json"
+    }
   ],
-  "url": "",
-  "manifest": "",
-  "download": ""
+  "url": "https://github.com/sepi-toolbox/Foundry-Pf2e-Sustain-Reminder-ko",
+  "manifest": "https://raw.githubusercontent.com/sepi-toolbox/Foundry-Pf2e-Sustain-Reminder-ko/main/module.json",
+  "download": "https://github.com/sepi-toolbox/Foundry-Pf2e-Sustain-Reminder-ko/archive/refs/heads/main.zip"
 }
